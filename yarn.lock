@@ -2654,15 +2654,15 @@ __metadata:
   linkType: hard
 
 "@fastify/multipart@npm:^10.0.0":
-  version: 10.1.8
-  resolution: "@fastify/multipart@npm:10.1.8"
+  version: 10.1.9
+  resolution: "@fastify/multipart@npm:10.1.9"
   dependencies:
     "@fastify/busboy": "npm:^3.0.0"
     "@fastify/deepmerge": "npm:^3.0.0"
     "@fastify/error": "npm:^4.0.0"
     fastify-plugin: "npm:^6.0.0"
     secure-json-parse: "npm:^4.0.0"
-  checksum: 10c0/1b9a00dce524bcf5167e021f59bb6a24d8e88ebfc22eadf803081203b400ea032bad311b1be20861ee2c19e0a95a2f4668d847894fdfce51873f7e183a9a34c0
+  checksum: 10c0/8e4ecfa3ee1d23c179d947e9fe242619812e17d68e796699af548a1e49edc2406868ccb5b22b19eb02740971398b80542a418e7353a9b4a04c00445a678486be
   languageName: node
   linkType: hard
 
