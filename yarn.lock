@@ -4481,17 +4481,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/eslint-plugin-next@npm:16.4.3":
-  version: 16.4.3
-  resolution: "@next/eslint-plugin-next@npm:16.4.3"
-  dependencies:
-    "@eslint-community/eslint-utils": "npm:4.9.1"
-    fast-glob: "npm:3.3.1"
-  checksum: 10c0/0e97b976d593838f76d8354a39936f2deb6c2d7efd901a43ab60d4718aceb7db03120fb96f6733a63abdc15be623ea86e62d8fd7f7030cba4277af3d6bba35c6
-  languageName: node
-  linkType: hard
-
-"@next/eslint-plugin-next@npm:^16.0.1":
+"@next/eslint-plugin-next@npm:16.5.0, @next/eslint-plugin-next@npm:^16.0.1":
   version: 16.5.0
   resolution: "@next/eslint-plugin-next@npm:16.5.0"
   dependencies:
@@ -10189,10 +10179,10 @@ __metadata:
   linkType: hard
 
 "eslint-config-next@npm:^16.0.1":
-  version: 16.4.3
-  resolution: "eslint-config-next@npm:16.4.3"
+  version: 16.5.0
+  resolution: "eslint-config-next@npm:16.5.0"
   dependencies:
-    "@next/eslint-plugin-next": "npm:16.4.3"
+    "@next/eslint-plugin-next": "npm:16.5.0"
     eslint-import-resolver-node: "npm:^0.3.6"
     eslint-import-resolver-typescript: "npm:^3.5.2"
     eslint-plugin-import: "npm:^2.32.0"
@@ -10203,11 +10193,11 @@ __metadata:
     typescript-eslint: "npm:^8.56.0"
   peerDependencies:
     eslint: ">=9.0.0"
-    typescript: ">=3.3.1"
+    typescript: ">=4.8.4 <6.1.0"
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/ccedc28ab6b608406a09406fc5d36a5c7d0b95ad0b10b69842342cf480887b50f7b7c03dc549d48a4a542e354bd2ebfa60a29fe493349976e724a213ebc68699
+  checksum: 10c0/f2923517a13303515a38a8b16baaebf14cc354fa523accb0bb2676b8efc16c9e09c2fc614a5eba7371e8eefacf26713eb01cfd9d8e13ce2e85cf71396409b32f
   languageName: node
   linkType: hard
 
