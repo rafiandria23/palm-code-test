@@ -11139,9 +11139,9 @@ __metadata:
   linkType: hard
 
 "filesize@npm:^11.0.13":
-  version: 11.0.36
-  resolution: "filesize@npm:11.0.36"
-  checksum: 10c0/f259bf70e1ce8a0fc8786117e65689644ea38dfde0360246464857a9705e985c90eb011712efd65c8fa1558b49928fa9b752b8e196ddeaa13fc97753a58b9b1f
+  version: 11.0.37
+  resolution: "filesize@npm:11.0.37"
+  checksum: 10c0/6149794959eff2e3d18abc557a86e45616f76fa37441e03aee4a121a50b77f855327d8f8ca78a3ddcf33b7425faa2a36ca8894f378e5f0da3e30dda0298ba0c9
   languageName: node
   linkType: hard
 
