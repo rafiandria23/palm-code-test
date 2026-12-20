@@ -16,12 +16,9 @@ const config = {
   // Typing through whole forms exceeds the 5s default on a busy machine.
   testTimeout: 30_000,
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
-  coveragePathIgnorePatterns: [
-    '/components/providers/',
-    '/constants/',
-    '/interfaces/',
-    '/services/',
-  ],
+  // Counts files that no test imports, instead of hiding them.
+  collectCoverageFrom: ['src/**/*.{ts,tsx}', '!src/**/*.spec.{ts,tsx}'],
+  coveragePathIgnorePatterns: ['/constants/', '/interfaces/', '/styles/'],
 };
 
 module.exports = createJestConfig(config);
