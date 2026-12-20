@@ -41,6 +41,12 @@ jobs:
       - name: API E2E Test
         run: yarn nx run api-e2e:e2e
 
+      - name: Install Playwright Browser
+        run: yarn playwright install --with-deps --only-shell chromium
+
+      - name: Web E2E Test
+        run: yarn nx run web-e2e:e2e
+
       - name: Analyze Code
         uses: SonarSource/sonarqube-scan-action@v9
         env:

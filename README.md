@@ -36,7 +36,8 @@ yarn
 ## Development
 
 ```zsh
-# Start Postgres and a local S3, on the DB_PORT from apps/api/.env
+# Start Postgres and a local S3, on the DB_PORT from apps/api/.env.
+# Data is kept in docker/volumes.
 docker compose --env-file apps/api/.env up -d --wait
 
 # Run all apps
@@ -49,10 +50,12 @@ yarn nx run-many -t dev
 # Unit tests
 yarn nx run-many -t test
 
-# Integration and API e2e tests, against a disposable Postgres and S3
+# Integration and e2e tests, against a disposable Postgres and S3
 docker compose -f docker-compose.test.yml up -d --wait
 yarn nx run-many -t integration-test
 yarn nx run api-e2e:e2e
+yarn playwright install --only-shell chromium
+yarn nx run web-e2e:e2e
 docker compose -f docker-compose.test.yml down -v
 ```
 

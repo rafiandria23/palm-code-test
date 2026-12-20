@@ -49,3 +49,19 @@ async function resetDatabase() {
 }
 
 module.exports = { env, resetDatabase };
+
+// `node apps/api/test-support.js` serves the built API on a fresh test database.
+if (require.main === module) {
+  Object.assign(process.env, env, {
+    API_HOST: '127.0.0.1',
+    API_PORT: '53000',
+  });
+
+  resetDatabase().then(
+    () => require(join(__dirname, '../../dist/apps/api/main.js')),
+    (err) => {
+      console.error(err);
+      process.exit(1);
+    },
+  );
+}

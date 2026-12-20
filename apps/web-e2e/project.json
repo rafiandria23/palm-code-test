@@ -4,7 +4,11 @@
   "projectType": "application",
   "sourceRoot": "apps/web-e2e/src",
   "tags": [],
-  "implicitDependencies": ["web"],
-  "// targets": "to see all targets run: nx show project web-e2e --web",
-  "targets": {}
+  "implicitDependencies": ["web", "api"],
+  "targets": {
+    "e2e": {
+      "dependsOn": ["api:build"],
+      "cache": false
+    }
+  }
 }
