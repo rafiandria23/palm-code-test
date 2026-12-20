@@ -40,6 +40,8 @@ import { BookingModule } from './booking/booking.module';
         password: configService.get<string>('db.password'),
         database: configService.get<string>('db.name'),
         autoLoadModels: true,
+        // Tables come from db/migrations only: sync would omit their constraints.
+        synchronize: false,
       }),
     }),
     JwtModule.registerAsync({

@@ -78,7 +78,6 @@ describe('API (integration)', () => {
     sequelize = app.get<Sequelize>(getConnectionToken());
     fileService = app.get(FileService);
 
-    // After init, because SequelizeModule creates missing tables on startup.
     await resetDatabase();
 
     accessToken = await signUp('ada@example.com');

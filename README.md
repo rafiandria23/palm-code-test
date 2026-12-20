@@ -40,6 +40,10 @@ yarn
 # Data is kept in docker/volumes.
 docker compose --env-file apps/api/.env up -d --wait
 
+# Create the tables, then add the countries and surfboards (once per database)
+yarn nx run api:migrate
+yarn nx run api:seed
+
 # Run all apps
 yarn nx run-many -t dev
 ```
