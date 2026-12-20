@@ -1,11 +1,58 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base", ":dependencyDashboard"],
+  "extends": ["config:best-practices"],
+  "ignorePresets": ["helpers:pinGitHubActionDigests"],
+  "timezone": "UTC",
+  "schedule": ["before 6am on monday"],
   "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": ["dependencies", "security"]
+  },
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true,
+    "schedule": ["before 6am on monday"]
+  },
   "packageRules": [
     {
+      "description": "Automerge non-breaking updates for stable (>=1.0) packages once CI passes",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "matchCurrentVersion": "!/^[~^]?0\\./",
       "automerge": true
+    },
+    {
+      "description": "Flag major updates for manual review",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["major"]
+    },
+    {
+      "description": "Nx updates ship code migrations; apply them manually via `nx migrate`",
+      "matchPackageNames": ["nx", "@nx/**"],
+      "groupName": "nx",
+      "automerge": false
+    },
+    {
+      "description": "Keep all NestJS packages in lockstep",
+      "matchPackageNames": ["@nestjs/**"],
+      "groupName": "nestjs"
+    },
+    {
+      "description": "Keep Next.js and its ESLint packages in lockstep",
+      "matchPackageNames": [
+        "next",
+        "eslint-config-next",
+        "@next/eslint-plugin-next"
+      ],
+      "groupName": "nextjs"
+    },
+    {
+      "description": "TypeScript 7 removed the JS compiler API that Nx and typescript-eslint use; lift once typescript-eslint supports it",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1.0"
     }
   ]
 }
