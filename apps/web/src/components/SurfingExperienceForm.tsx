@@ -11,11 +11,10 @@ import {
   Autocomplete,
   type SliderProps,
   Slider,
-  type TextFieldProps,
   TextField,
   type IconButtonProps,
 } from '@mui/material';
-import { DatePicker } from '@mui/x-date-pickers';
+import { DatePicker, type PickersTextFieldProps } from '@mui/x-date-pickers';
 import dayjs, { type Dayjs } from 'dayjs';
 
 import type { CreateBookingFormPayload } from '../interfaces/booking';
@@ -162,7 +161,7 @@ const SurfingExperienceForm: FC = () => {
                   onBlur: field.onBlur,
                   error: !!fieldState.error || fieldState.invalid,
                   helperText: _.get(fieldState, 'error.message'),
-                } as TextFieldProps,
+                } as Partial<PickersTextFieldProps>,
                 openPickerButton: {
                   ['data-testid']: `open-${field.name}-date-picker-button`,
                 } as IconButtonProps,

@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import { render, screen, act } from '@testing-library/react';
 import dayjs, { type Dayjs } from 'dayjs';
 import { faker } from '@faker-js/faker';
@@ -85,13 +86,15 @@ describe('BookingDetails', () => {
     render(<BookingDetails onTimeout={onTimeoutMock} />);
 
     expect(
-      screen.getByText(new RegExp(bookingMock.name, 'i')),
+      screen.getByText(new RegExp(_.escapeRegExp(bookingMock.name), 'i')),
     ).toBeInTheDocument();
     expect(
       screen.getByText(new RegExp(bookingMock.country.emoji, 'i')),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(new RegExp(bookingMock.country.name, 'i')),
+      screen.getByText(
+        new RegExp(_.escapeRegExp(bookingMock.country.name), 'i'),
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByText(new RegExp(bookingMock.email, 'i')),

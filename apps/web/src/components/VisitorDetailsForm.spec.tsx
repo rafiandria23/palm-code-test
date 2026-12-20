@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import type { FC, ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
@@ -188,7 +189,7 @@ describe('VisitorDetailsForm', () => {
     await userEvent.click(
       screen.getByText(
         new RegExp(
-          String.raw`${bookingMock.country.emoji}\s*${bookingMock.country.name}`,
+          String.raw`${bookingMock.country.emoji}\s*${_.escapeRegExp(bookingMock.country.name)}`,
           'i',
         ),
       ),
@@ -203,7 +204,7 @@ describe('VisitorDetailsForm', () => {
     expect(nameInput.value).toEqual(bookingMock.name);
     expect(countryInput.value).toMatch(
       new RegExp(
-        String.raw`${bookingMock.country.emoji}\s*${bookingMock.country.name}`,
+        String.raw`${bookingMock.country.emoji}\s*${_.escapeRegExp(bookingMock.country.name)}`,
         'i',
       ),
     );
@@ -216,7 +217,7 @@ describe('VisitorDetailsForm', () => {
     await userEvent.click(
       screen.getByText(
         new RegExp(
-          String.raw`${countriesMock[1].emoji}\s*${countriesMock[1].name}`,
+          String.raw`${countriesMock[1].emoji}\s*${_.escapeRegExp(countriesMock[1].name)}`,
           'i',
         ),
       ),
@@ -224,7 +225,7 @@ describe('VisitorDetailsForm', () => {
 
     expect(countryInput.value).toMatch(
       new RegExp(
-        String.raw`${countriesMock[1].emoji}\s*${countriesMock[1].name}`,
+        String.raw`${countriesMock[1].emoji}\s*${_.escapeRegExp(countriesMock[1].name)}`,
         'i',
       ),
     );
