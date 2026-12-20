@@ -212,6 +212,7 @@ export class ReadAllBookingsQueryDto extends IntersectionType(
     required: false,
     format: 'date',
   })
+  @IsDateString()
   @IsString()
   @IsOptional()
   public readonly date?: string;

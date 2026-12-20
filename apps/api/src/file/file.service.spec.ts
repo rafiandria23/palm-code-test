@@ -7,7 +7,7 @@ import {
   S3Client,
   CreateMultipartUploadCommand,
   UploadPartCommand,
-  GetObjectCommand,
+  HeadObjectCommand,
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { faker } from '@faker-js/faker';
@@ -62,7 +62,7 @@ describe('FileService', () => {
 
   describe('get', () => {
     it('should return null when file does not exist', async () => {
-      s3ClientMock.on(GetObjectCommand).rejects({ name: 'NoSuchKey' });
+      s3ClientMock.on(HeadObjectCommand).rejects({ name: 'NotFound' });
 
       const result = await service.get(
         `${faker.string.uuid()}.${faker.system.fileExt()}`,
@@ -75,7 +75,7 @@ describe('FileService', () => {
 
     it('should throw error', async () => {
       s3ClientMock
-        .on(GetObjectCommand)
+        .on(HeadObjectCommand)
         .rejects(new Error(faker.string.alpha()));
 
       let err: Error;
@@ -96,7 +96,7 @@ describe('FileService', () => {
         ContentType: faker.system.mimeType(),
       };
 
-      s3ClientMock.on(GetObjectCommand).resolves(expectedResult);
+      s3ClientMock.on(HeadObjectCommand).resolves(expectedResult);
 
       const result = await service.get(
         `${faker.string.uuid()}.${faker.system.fileExt()}`,

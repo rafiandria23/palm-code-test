@@ -126,9 +126,10 @@ export class BookingService {
       _.forOwn(filters, (filterValue, filterKey) => {
         finalOptions.where = {
           ...finalOptions.where,
-          [filterKey]: {
-            [Op.iLike]: `%${filterValue}%`,
-          },
+          // Postgres has no ILIKE for integer and date columns.
+          [filterKey]: ['surfing_experience', 'date'].includes(filterKey)
+            ? filterValue
+            : { [Op.iLike]: `%${filterValue}%` },
         };
       });
     }

@@ -9,14 +9,15 @@ import {
   HttpException,
 } from '@nestjs/common';
 import { FastifyAdapter } from '@nestjs/platform-fastify';
+import { UniqueConstraintError } from 'sequelize';
 import { isString } from 'tipe-apa';
 
 import { CommonService } from './common.service';
 
 @Catch()
-export class ExceptionFilter
-  implements NestExceptionFilter<HttpException | Error>
-{
+export class ExceptionFilter implements NestExceptionFilter<
+  HttpException | Error
+> {
   private readonly logger = new Logger(ExceptionFilter.name);
 
   constructor(
@@ -44,6 +45,11 @@ export class ExceptionFilter
         'message',
         exception.message,
       );
+    } else if (exception instanceof UniqueConstraintError) {
+      const fields = _.keys(exception.fields).map(_.lowerCase).join(', ');
+
+      errStatus = HttpStatus.UNPROCESSABLE_ENTITY;
+      errData = `${_.upperFirst(fields)} already exists!`;
     } else {
       this.logger.error(exception.message, exception.stack, exception.name);
     }

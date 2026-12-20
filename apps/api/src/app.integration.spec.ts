@@ -1,3 +1,4 @@
+import { GetObjectCommand } from '@aws-sdk/client-s3';
 import multipart from '@fastify/multipart';
 import { HttpStatus } from '@nestjs/common';
 import { getConnectionToken } from '@nestjs/sequelize';
@@ -274,6 +275,17 @@ describe('API (integration)', () => {
       expect(rows).toEqual([{ deleted_at: expect.any(Date) }]);
     });
 
+    it('should return 422 when the name already exists', async () => {
+      const { body: seeded } = await request('GET', url);
+      const { status, body } = await request('POST', url, {
+        ...payload,
+        name: seeded.data[0].name,
+      });
+
+      expect(status).toBe(HttpStatus.UNPROCESSABLE_ENTITY);
+      expect(body.data.message).toBe('Name already exists!');
+    });
+
     it('should return 422 when updating a missing row', async () => {
       expect(
         (await request('PUT', `${url}/${MISSING_ID}`, payload)).status,
@@ -303,11 +315,13 @@ describe('API (integration)', () => {
 
     it('should store the photo through the whole booking lifecycle', async () => {
       const firstKey = (await uploadPhoto('first')).body.data.file_key;
-      const file = await fileService.get(firstKey);
+      const file = await fileService['s3Client'].send(
+        new GetObjectCommand({ Bucket: 'palm-code', Key: firstKey }),
+      );
 
       expect(firstKey).toMatch(/\.png$/);
-      expect(file?.ContentType).toBe('image/png');
-      expect(await file?.Body?.transformToString()).toBe('first');
+      expect(file.ContentType).toBe('image/png');
+      expect(await file.Body?.transformToString()).toBe('first');
 
       const created = await request('POST', '/bookings', {
         ...payload,
@@ -326,6 +340,16 @@ describe('API (integration)', () => {
         (await request('GET', '/bookings?name=lovelace')).body.metadata.total,
       ).toBe(1);
 
+      for (const [query, total] of [
+        ['surfing_experience=3', 1],
+        ['surfing_experience=4', 0],
+        ['date=2030-03-04', 1],
+        ['date=2030-03-05', 0],
+      ]) {
+        const { body } = await request('GET', `/bookings?${query}`);
+        expect([query, body.metadata?.total]).toEqual([query, total]);
+      }
+
       const secondKey = (await uploadPhoto('second')).body.data.file_key;
       const updated = await request('PUT', url, {
         ...payload,
@@ -341,6 +365,12 @@ describe('API (integration)', () => {
       expect((await request('DELETE', url)).status).toBe(HttpStatus.OK);
       expect((await request('GET', '/bookings')).body.data).toEqual([]);
       expect(await fileService.get(secondKey)).toBeNull();
+    });
+
+    it('should reject an invalid date filter', async () => {
+      expect((await request('GET', '/bookings?date=tomorrow')).status).toBe(
+        HttpStatus.BAD_REQUEST,
+      );
     });
 
     it('should return 422 when the photo was never uploaded', async () => {

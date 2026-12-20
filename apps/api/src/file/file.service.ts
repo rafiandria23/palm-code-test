@@ -5,7 +5,7 @@ import { MultipartFile } from '@fastify/multipart';
 import { Upload } from '@aws-sdk/lib-storage';
 import {
   S3Client,
-  GetObjectCommand,
+  HeadObjectCommand,
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import path from 'node:path';
@@ -48,7 +48,8 @@ export class FileService {
   }
 
   public async get(key: string) {
-    const command = new GetObjectCommand({
+    // Metadata only: an unread GetObject body would hold its connection open.
+    const command = new HeadObjectCommand({
       Bucket: this.configService.get<string>('aws.s3BucketName'),
       Key: key,
     });
@@ -56,7 +57,7 @@ export class FileService {
     try {
       return await this.s3Client.send(command);
     } catch (err) {
-      if (_.get(err, 'name') === 'NoSuchKey') {
+      if (_.get(err, 'name') === 'NotFound') {
         return null;
       }
 

@@ -4,6 +4,7 @@ import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { getModelToken } from '@nestjs/sequelize';
 import { faker } from '@faker-js/faker';
+import { Op } from 'sequelize';
 import dayjs from 'dayjs';
 
 import {
@@ -319,9 +320,20 @@ describe('BookingService', () => {
         sort: SortDirection.Asc,
         sort_by: BookingSortProperty.Id,
         name: bookingMock.name,
+        surfing_experience: bookingMock.surfing_experience,
+        date: bookingMock.date,
       });
 
       expect(bookingModelMock.findAndCountAll).toHaveBeenCalledTimes(1);
+      expect(bookingModelMock.findAndCountAll).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: {
+            name: { [Op.iLike]: `%${bookingMock.name}%` },
+            surfing_experience: bookingMock.surfing_experience,
+            date: bookingMock.date,
+          },
+        }),
+      );
       expect(settingServiceMock.readCountryById).toHaveBeenCalledTimes(
         expectedResult.length,
       );

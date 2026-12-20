@@ -2,6 +2,7 @@ import { HttpAdapterHost } from '@nestjs/core';
 import { ArgumentsHost, HttpException, HttpStatus } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { faker } from '@faker-js/faker';
+import { UniqueConstraintError } from 'sequelize';
 
 import { CommonService } from './common.service';
 import { ExceptionFilter } from './common.filter';
@@ -73,6 +74,26 @@ describe('Common filters', () => {
           HttpStatus.UNPROCESSABLE_ENTITY,
         ),
         argumentsHostMock as unknown as ArgumentsHost,
+      );
+    });
+
+    it('should return 422 when a unique value already exists', () => {
+      argumentsHostMock.switchToHttp.mockReturnValue({
+        getResponse: jest.fn(),
+      });
+
+      filter.catch(
+        new UniqueConstraintError({ fields: { dial_code: '+62' } }),
+        argumentsHostMock as unknown as ArgumentsHost,
+      );
+
+      expect(httpAdapterHostMock.httpAdapter.reply).toHaveBeenCalledWith(
+        undefined,
+        expect.objectContaining({
+          success: false,
+          data: { message: 'Dial code already exists!' },
+        }),
+        HttpStatus.UNPROCESSABLE_ENTITY,
       );
     });
 
