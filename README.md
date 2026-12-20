@@ -36,8 +36,23 @@ yarn
 ## Development
 
 ```zsh
+# Start Postgres and a local S3, on the DB_PORT from apps/api/.env
+docker compose --env-file apps/api/.env up -d --wait
+
 # Run all apps
 yarn nx run-many -t dev
+```
+
+## Testing
+
+```zsh
+# Unit tests
+yarn nx run-many -t test
+
+# Integration tests, against a disposable Postgres and S3
+docker compose -f docker-compose.test.yml up -d --wait
+yarn nx run-many -t integration-test
+docker compose -f docker-compose.test.yml down -v
 ```
 
 ## API Docs

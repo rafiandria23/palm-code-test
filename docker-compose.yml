@@ -1,0 +1,38 @@
+name: palm-code
+
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${DB_USER:-palm_code}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-palm_code}
+      POSTGRES_DB: ${DB_NAME:-palm_code}
+    ports:
+      - '127.0.0.1:${DB_PORT:-5432}:5432'
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test:
+        ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', '${DB_USER:-palm_code}']
+      interval: 1s
+      retries: 30
+
+  s3:
+    image: adobe/s3mock:5.2.3
+    user: root # the image's default user cannot write to a named volume
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: ${AWS_S3_BUCKET_NAME:-palm-code}
+      COM_ADOBE_TESTING_S3MOCK_STORE_ROOT: /s3
+      COM_ADOBE_TESTING_S3MOCK_STORE_RETAIN_FILES_ON_EXIT: 'true'
+    ports:
+      - '127.0.0.1:9090:9090'
+    volumes:
+      - s3:/s3
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9090/']
+      interval: 1s
+      retries: 30
+
+volumes:
+  postgres:
+  s3:
