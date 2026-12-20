@@ -10,7 +10,7 @@ services:
     ports:
       - '127.0.0.1:${DB_PORT:-5432}:5432'
     volumes:
-      - postgres:/var/lib/postgresql
+      - ./docker/volumes/postgresql:/var/lib/postgresql
     healthcheck:
       test:
         ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', '${DB_USER:-palm_code}']
@@ -19,7 +19,7 @@ services:
 
   s3:
     image: adobe/s3mock:5.2.3
-    user: root # the image's default user cannot write to a named volume
+    user: root # the image's default user cannot write to a root-owned bind mount
     environment:
       COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: ${AWS_S3_BUCKET_NAME:-palm-code}
       COM_ADOBE_TESTING_S3MOCK_STORE_ROOT: /s3
@@ -27,12 +27,8 @@ services:
     ports:
       - '127.0.0.1:9090:9090'
     volumes:
-      - s3:/s3
+      - ./docker/volumes/s3:/s3
     healthcheck:
       test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:9090/']
       interval: 1s
       retries: 30
-
-volumes:
-  postgres:
-  s3:

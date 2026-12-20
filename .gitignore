@@ -53,3 +53,6 @@ out
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Docker volumes (local persisted data)
+docker/volumes/*
