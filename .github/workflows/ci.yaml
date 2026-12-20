@@ -38,6 +38,9 @@ jobs:
       - name: Integration Test
         run: yarn nx run-many --all --target integration-test
 
+      - name: API E2E Test
+        run: yarn nx run api-e2e:e2e
+
       - name: Analyze Code
         uses: SonarSource/sonarqube-scan-action@v9
         env:

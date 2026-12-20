@@ -1,16 +1,38 @@
+import { spawn } from 'node:child_process';
+import { join } from 'node:path';
+import { workspaceRoot } from '@nx/devkit';
 import { waitForPortOpen } from '@nx/node/utils';
 
-/* eslint-disable */
-var __TEARDOWN_MESSAGE__: string;
+const HOST = '127.0.0.1';
+const PORT = 53000;
 
 module.exports = async function () {
-  // Start services that that the app needs to run (e.g. database, docker-compose, etc.).
-  console.log('\nSetting up...\n');
+  const { env, resetDatabase } = await import(
+    join(workspaceRoot, 'apps/api/test-support.js')
+  );
 
-  const host = process.env.HOST ?? 'localhost';
-  const port = process.env.PORT ? Number(process.env.PORT) : 3000;
-  await waitForPortOpen(port, { host });
+  await resetDatabase();
 
-  // Hint: Use `globalThis` to pass variables to global teardown.
-  globalThis.__TEARDOWN_MESSAGE__ = '\nTearing down...\n';
+  const api = spawn(
+    process.execPath,
+    [join(workspaceRoot, 'dist/apps/api/main.js')],
+    {
+      env: { ...process.env, ...env, API_HOST: HOST, API_PORT: String(PORT) },
+      stdio: ['ignore', 'ignore', 'inherit'],
+    },
+  );
+  // Stops the API however Jest ends, including when this setup fails.
+  process.once('exit', () => api.kill());
+  api.unref();
+
+  process.env.API_BASE_URL = `http://${HOST}:${PORT}`;
+
+  await Promise.race([
+    waitForPortOpen(PORT, { host: HOST }),
+    new Promise((_, reject) =>
+      api.once('exit', (code) =>
+        reject(new Error(`API exited during startup with code ${code}`)),
+      ),
+    ),
+  ]);
 };

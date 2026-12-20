@@ -49,9 +49,10 @@ yarn nx run-many -t dev
 # Unit tests
 yarn nx run-many -t test
 
-# Integration tests, against a disposable Postgres and S3
+# Integration and API e2e tests, against a disposable Postgres and S3
 docker compose -f docker-compose.test.yml up -d --wait
 yarn nx run-many -t integration-test
+yarn nx run api-e2e:e2e
 docker compose -f docker-compose.test.yml down -v
 ```
 

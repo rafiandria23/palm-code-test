@@ -1,5 +1,3 @@
-import { readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import multipart from '@fastify/multipart';
 import { HttpStatus } from '@nestjs/common';
 import { getConnectionToken } from '@nestjs/sequelize';
@@ -10,11 +8,12 @@ import {
 import { Test } from '@nestjs/testing';
 import { Sequelize } from 'sequelize-typescript';
 
+import { resetDatabase } from '../test-support';
+
 import { AppModule } from './app.module';
 import { FileService } from './file/file.service';
 import { MEGABYTE } from './file/file.constant';
 
-const DB_DIRECTORY = join(__dirname, '..', 'db');
 const MISSING_ID = '00000000-0000-4000-8000-000000000000';
 const PASSWORD = 'Passw0rd!x';
 
@@ -62,14 +61,6 @@ describe('API (integration)', () => {
     return request('POST', '/bookings/uploads/national-id-photo', form);
   };
 
-  const runDbFiles = async (directory: 'migrations' | 'seeders') => {
-    for (const file of readdirSync(join(DB_DIRECTORY, directory)).sort()) {
-      const { up } = await import(join(DB_DIRECTORY, directory, file));
-
-      await up(sequelize.getQueryInterface(), Sequelize);
-    }
-  };
-
   beforeAll(async () => {
     const module = await Test.createTestingModule({
       imports: [AppModule],
@@ -86,9 +77,8 @@ describe('API (integration)', () => {
     sequelize = app.get<Sequelize>(getConnectionToken());
     fileService = app.get(FileService);
 
-    await sequelize.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
-    await runDbFiles('migrations');
-    await runDbFiles('seeders');
+    // After init, because SequelizeModule creates missing tables on startup.
+    await resetDatabase();
 
     accessToken = await signUp('ada@example.com');
   }, 60_000);
