@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches:
-      - "**"
+      - '**'
 
 jobs:
   ci:
@@ -31,6 +31,12 @@ jobs:
 
       - name: Unit Test
         run: yarn nx run-many --all --target test
+
+      - name: Start Test Services
+        run: docker compose -f docker-compose.test.yml up -d --wait
+
+      - name: Integration Test
+        run: yarn nx run-many --all --target integration-test
 
       - name: Analyze Code
         uses: SonarSource/sonarqube-scan-action@v9
