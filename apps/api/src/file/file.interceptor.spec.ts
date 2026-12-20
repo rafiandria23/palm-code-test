@@ -151,14 +151,14 @@ describe('FileInterceptor', () => {
     executionContextMock.switchToHttp.mockReturnValue({
       getRequest: jest.fn().mockReturnValue({
         isMultipart: jest.fn().mockReturnValue(true),
-        file: jest.fn().mockResolvedValue({ fieldname: faker.string.alpha() }),
+        file: jest.fn().mockResolvedValue({ fieldname: 'unexpected' }),
       }),
       getResponse: jest.fn().mockReturnValue({}),
     });
     executionContextMock.getHandler.mockReturnValue(jest.fn());
     executionContextMock.getClass.mockReturnValue({});
     reflectorMock.getAllAndOverride.mockReturnValue({
-      field: faker.string.alpha(),
+      field: 'national_id_photo',
     });
 
     let err: BadRequestException;
