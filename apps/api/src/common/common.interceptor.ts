@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { InjectConnection } from '@nestjs/sequelize';
 import { Sequelize } from 'sequelize-typescript';
-import { tap, catchError } from 'rxjs';
+import { catchError, concatMap } from 'rxjs';
 
 import { ApiRequest } from './common.interface';
 
@@ -23,13 +23,16 @@ export class DbTransactionInterceptor implements NestInterceptor {
     _.set(request, 'db.transaction', dbTransaction);
 
     return next.handle().pipe(
-      tap(async () => {
-        await dbTransaction.commit();
-      }),
       catchError(async (err) => {
         await dbTransaction.rollback();
 
         throw err;
+      }),
+      // Holds the response until the commit succeeds, unlike an async `tap`.
+      concatMap(async (value) => {
+        await dbTransaction.commit();
+
+        return value;
       }),
     );
   }
