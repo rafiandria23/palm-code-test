@@ -9,6 +9,7 @@ import {
 import { Test } from '@nestjs/testing';
 import { Sequelize } from 'sequelize-typescript';
 
+import addMissingNotNullConstraints from '../db/migrations/20261220090000-add-missing-not-null-constraints';
 import { resetDatabase } from '../test-support';
 
 import { AppModule } from './app.module';
@@ -389,6 +390,28 @@ describe('API (integration)', () => {
       ['oversized file', ['x'.repeat(3 * MEGABYTE)]],
     ])('should reject an upload with %s', async (__, args) => {
       expect((await uploadPhoto(...args)).status).toBe(HttpStatus.BAD_REQUEST);
+    });
+  });
+
+  // Keep this last: it replaces the tables.
+  describe('migrations', () => {
+    it('should add the constraints that startup sync left out', async () => {
+      const readNullableColumns = async () => {
+        const [rows] = await sequelize.query(
+          `SELECT table_name, column_name FROM information_schema.columns
+           WHERE table_schema = 'public' AND is_nullable = 'YES'
+           ORDER BY table_name, column_name`,
+        );
+
+        return rows;
+      };
+      const expected = await readNullableColumns();
+
+      await sequelize.sync({ force: true });
+      expect(await readNullableColumns()).toHaveLength(expected.length + 27);
+
+      await addMissingNotNullConstraints.up(sequelize.getQueryInterface());
+      expect(await readNullableColumns()).toEqual(expected);
     });
   });
 });
