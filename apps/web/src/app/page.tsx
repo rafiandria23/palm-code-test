@@ -8,10 +8,12 @@ import { useSnackbar } from 'notistack';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { faker } from '@faker-js/faker';
+import dayjs from 'dayjs';
 
 import BeachImage from '../assets/beach.png';
 
 import type { CreateBookingFormPayload } from '../interfaces/booking';
+import { API_DATE_FORMAT } from '../constants/date';
 import { CreateBookingValidationSchema } from '../validations/booking';
 import authSlice from '../stores/auth';
 import bookingSlice from '../stores/booking';
@@ -20,6 +22,12 @@ import authApi from '../services/auth';
 import bookingApi from '../services/booking';
 
 import BookingForm from '../components/BookingForm';
+
+// API errors carry their message in the response body, others on the error itself.
+const getErrorMessage = (err: unknown): string =>
+  _.get(err, 'data.data.message') ??
+  _.get(err, 'message') ??
+  'Something went wrong, please try again.';
 
 const IndexPage: FC = () => {
   const dispatch = useAppDispatch();
@@ -61,7 +69,7 @@ const IndexPage: FC = () => {
     } catch (err) {
       enqueueSnackbar({
         variant: 'error',
-        message: _.get(err, 'message'),
+        message: getErrorMessage(err),
       });
     } finally {
       dispatch(authSlice.actions.setLoading(false));
@@ -83,6 +91,7 @@ const IndexPage: FC = () => {
 
         const createResult = await createBookingMutation({
           ..._.omit(payload, ['national_id_photo']),
+          date: dayjs(payload.date).format(API_DATE_FORMAT),
           national_id_photo_file_key: _.get(uploadResult, 'data.file_key'),
         }).unwrap();
 
@@ -97,8 +106,11 @@ const IndexPage: FC = () => {
       } catch (err) {
         enqueueSnackbar({
           variant: 'error',
-          message: _.get(err, 'message'),
+          message: getErrorMessage(err),
         });
+
+        // Keeps the form on its last step, so the visitor can retry.
+        throw err;
       } finally {
         dispatch(bookingSlice.actions.setLoading(false));
       }

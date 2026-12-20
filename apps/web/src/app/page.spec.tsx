@@ -72,7 +72,9 @@ jest.mock('../components/BookingForm', () => {
     <div data-testid="booking-form">
       <button
         data-testid="create-booking-button"
-        onClick={() => onSubmit(createBookingFormPayloadMock)}
+        onClick={() =>
+          onSubmit(createBookingFormPayloadMock).catch(() => undefined)
+        }
       />
     </div>
   );
@@ -277,7 +279,11 @@ describe('IndexPage', () => {
     expect(uploadBookingNationalIdPhotoMutationMock).toHaveBeenCalledWith(
       nationalIdPhotoFileMock,
     );
-    expect(createBookingMutationMock).toHaveBeenCalled();
+    expect(createBookingMutationMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        date: dayjs(createBookingFormPayloadMock.date).format('YYYY-MM-DD'),
+      }),
+    );
     expect(dispatchMock).toHaveBeenCalled();
     expect(enqueueSnackbarMock).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -286,9 +292,19 @@ describe('IndexPage', () => {
     );
   });
 
-  it('should render and handle form submission error', async () => {
-    const errMock: Error = new Error(faker.string.alpha());
-
+  it.each([
+    [
+      'API',
+      { status: 422, data: { data: { message: 'Country does not exist!' } } },
+      'Country does not exist!',
+    ],
+    ['unexpected', new Error('Boom'), 'Boom'],
+    [
+      'network',
+      { status: 'FETCH_ERROR' },
+      'Something went wrong, please try again.',
+    ],
+  ])('should show the message of an %s error', async (__, errMock, message) => {
     uploadBookingNationalIdPhotoMutationMock.mockReturnValue({
       unwrap: jest.fn().mockRejectedValue(errMock),
     });
@@ -305,7 +321,7 @@ describe('IndexPage', () => {
       expect(enqueueSnackbarMock).toHaveBeenCalledWith(
         expect.objectContaining({
           variant: 'error',
-          message: errMock.message,
+          message,
         }),
       );
     });

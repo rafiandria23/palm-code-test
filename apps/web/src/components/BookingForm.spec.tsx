@@ -206,6 +206,29 @@ describe('BookingForm', () => {
     expect(onSubmitMock).toHaveBeenCalled();
   });
 
+  it('should stay on the last step when submission fails', async () => {
+    onSubmitMock.mockRejectedValueOnce(new Error());
+
+    render(
+      <Wrapper>
+        <BookingForm onSubmit={onSubmitMock} />
+      </Wrapper>,
+    );
+
+    const formStepsMock = stepsMock.slice(0, -1);
+
+    for (const stepMock of formStepsMock) {
+      expect(screen.getByTestId(stepMock.dataTestId)).toBeInTheDocument();
+
+      await userEvent.click(screen.getByTestId('create-booking-button'));
+    }
+
+    expect(onSubmitMock).toHaveBeenCalled();
+    expect(
+      screen.getByTestId(formStepsMock[formStepsMock.length - 1].dataTestId),
+    ).toBeInTheDocument();
+  });
+
   it('should render and handle reset', async () => {
     render(
       <Wrapper>

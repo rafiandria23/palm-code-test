@@ -93,7 +93,11 @@ const BookingForm: FC<BookingFormProps> = ({ onSubmit }) => {
 
       if (valid) {
         if (lastStep) {
-          await onSubmit(formCtx.getValues());
+          try {
+            await onSubmit(formCtx.getValues());
+          } catch {
+            return;
+          }
         }
 
         const nextStep = activeStep + 1;
