@@ -28,17 +28,29 @@ jest.mock('../services/setting', () => ({
   useReadAllSurfboardsQuery: jest.fn(),
 }));
 
-jest.mock('./VisitorDetailsForm', () => () => (
-  <div data-testid="visitor-details-form" />
-));
+jest.mock('./VisitorDetailsForm', () => {
+  const VisitorDetailsFormMock: FC = () => (
+    <div data-testid="visitor-details-form" />
+  );
 
-jest.mock('./SurfingExperienceForm', () => () => (
-  <div data-testid="surfing-experience-form" />
-));
+  return VisitorDetailsFormMock;
+});
 
-jest.mock('./NationalIdVerificationForm', () => () => (
-  <div data-testid="national-id-verification-form" />
-));
+jest.mock('./SurfingExperienceForm', () => {
+  const SurfingExperienceFormMock: FC = () => (
+    <div data-testid="surfing-experience-form" />
+  );
+
+  return SurfingExperienceFormMock;
+});
+
+jest.mock('./NationalIdVerificationForm', () => {
+  const NationalIdVerificationFormMock: FC = () => (
+    <div data-testid="national-id-verification-form" />
+  );
+
+  return NationalIdVerificationFormMock;
+});
 
 jest.mock('./BookingDetails', () => {
   const BookingDetailsMock: FC<BookingDetailsProps> = ({ onTimeout }) => (

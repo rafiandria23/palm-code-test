@@ -242,10 +242,11 @@ describe('IndexPage', () => {
     expect(bookingForm).toBeInTheDocument();
   });
 
-  it('should render and handle signing up', () => {
-    render(<IndexPage />);
+  it('should sign up once, not on every render', () => {
+    const { rerender } = render(<IndexPage />);
+    rerender(<IndexPage />);
 
-    expect(authSignUpMutationMock).toHaveBeenCalled();
+    expect(authSignUpMutationMock).toHaveBeenCalledTimes(1);
   });
 
   it('should render and handle signing up error', async () => {

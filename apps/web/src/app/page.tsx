@@ -78,7 +78,7 @@ const IndexPage: FC = () => {
 
   useEffect(() => {
     handleSignUp();
-  }, []);
+  }, [handleSignUp]);
 
   const handleSubmit = useCallback(
     async (payload: CreateBookingFormPayload) => {
