@@ -89,7 +89,9 @@ describe('BookingDetails', () => {
       screen.getByText(new RegExp(_.escapeRegExp(bookingMock.name), 'i')),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(new RegExp(bookingMock.country.emoji, 'i')),
+      screen.getByText(
+        new RegExp(_.escapeRegExp(bookingMock.country.emoji), 'i'),
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
@@ -97,7 +99,7 @@ describe('BookingDetails', () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(new RegExp(bookingMock.email, 'i')),
+      screen.getByText(new RegExp(_.escapeRegExp(bookingMock.email), 'i')),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
