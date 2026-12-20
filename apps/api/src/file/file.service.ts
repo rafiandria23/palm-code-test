@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { MultipartFile } from '@fastify/multipart';
@@ -18,8 +19,8 @@ export class FileService {
     this.s3Client = new S3Client({
       region: configService.get<string>('aws.region'),
       credentials: {
-        accessKeyId: configService.get<string>('aws.accessKeyId'),
-        secretAccessKey: configService.get<string>('aws.secretAccessKey'),
+        accessKeyId: configService.get<string>('aws.accessKeyId', ''),
+        secretAccessKey: configService.get<string>('aws.secretAccessKey', ''),
       },
     });
   }
@@ -55,7 +56,7 @@ export class FileService {
     try {
       return await this.s3Client.send(command);
     } catch (err) {
-      if (err.name === 'NoSuchKey') {
+      if (_.get(err, 'name') === 'NoSuchKey') {
         return null;
       }
 

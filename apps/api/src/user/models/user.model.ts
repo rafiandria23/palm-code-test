@@ -28,26 +28,26 @@ export class User extends Model<User> {
   declare public id: string;
 
   @Column
-  public first_name!: string;
+  declare public first_name: string;
 
   @AllowNull
-  @Column
-  public last_name: string | null = null;
+  @Column(DataType.STRING)
+  declare public last_name: string | null;
 
   @Unique
   @Column
-  public email!: string;
+  declare public email: string;
 
   @CreatedAt
   @Column
-  public created_at!: Date;
+  declare public created_at: Date;
 
   @UpdatedAt
   @Column
-  public updated_at!: Date;
+  declare public updated_at: Date;
 
   @AllowNull
   @DeletedAt
-  @Column
-  public deleted_at: Date | null = null;
+  @Column(DataType.DATE)
+  declare public deleted_at: Date | null;
 }

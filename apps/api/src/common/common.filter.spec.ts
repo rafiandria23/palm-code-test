@@ -76,6 +76,29 @@ describe('Common filters', () => {
       );
     });
 
+    it.each([
+      ['string', 'Invalid input', { message: 'Invalid input' }],
+      ['message list', { message: ['a', 'b'] }, ['a', 'b']],
+    ])(
+      'should reply with the error message when response is a %s',
+      (__, response, expectedData) => {
+        argumentsHostMock.switchToHttp.mockReturnValue({
+          getResponse: jest.fn(),
+        });
+
+        filter.catch(
+          new HttpException(response, HttpStatus.UNPROCESSABLE_ENTITY),
+          argumentsHostMock as unknown as ArgumentsHost,
+        );
+
+        expect(httpAdapterHostMock.httpAdapter.reply).toHaveBeenCalledWith(
+          undefined,
+          expect.objectContaining({ success: false, data: expectedData }),
+          HttpStatus.UNPROCESSABLE_ENTITY,
+        );
+      },
+    );
+
     it('should return proper HTTP status and error message when error data is object', () => {
       const expectedResponseData = commonService.successTimestamp({
         success: false,

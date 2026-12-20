@@ -59,7 +59,7 @@ export class FileInterceptor implements NestInterceptor {
     });
 
     if (
-      !_.get(foundMimeType, 'extensions', []).includes(
+      !_.get(foundMimeType, 'extensions', [] as string[]).includes(
         fileExtension.toLowerCase(),
       )
     ) {
@@ -70,7 +70,7 @@ export class FileInterceptor implements NestInterceptor {
       const uploadedFile = this.fileService.upload(multipartFile);
 
       uploadedFile.on('httpUploadProgress', async (progress) => {
-        if (progress.loaded > fileConfig.size) {
+        if (_.defaultTo(progress.loaded, 0) > fileConfig.size) {
           await uploadedFile.abort();
         }
       });

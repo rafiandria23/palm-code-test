@@ -29,18 +29,18 @@ export class Surfboard extends Model<Surfboard> {
 
   @Unique
   @Column
-  public name!: string;
+  declare public name: string;
 
   @CreatedAt
   @Column
-  public created_at!: Date;
+  declare public created_at: Date;
 
   @UpdatedAt
   @Column
-  public updated_at!: Date;
+  declare public updated_at: Date;
 
   @AllowNull
   @DeletedAt
-  @Column
-  public deleted_at: Date | null = null;
+  @Column(DataType.DATE)
+  declare public deleted_at: Date | null;
 }

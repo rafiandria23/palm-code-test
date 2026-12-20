@@ -29,29 +29,29 @@ export class Country extends Model<Country> {
 
   @Unique
   @Column
-  public name!: string;
+  declare public name: string;
 
   @Unique
   @Column
-  public code!: string;
+  declare public code: string;
 
   @Column
-  public dial_code!: string;
+  declare public dial_code: string;
 
   @Unique
   @Column
-  public emoji!: string;
+  declare public emoji: string;
 
   @CreatedAt
   @Column
-  public created_at!: Date;
+  declare public created_at: Date;
 
   @UpdatedAt
   @Column
-  public updated_at!: Date;
+  declare public updated_at: Date;
 
   @AllowNull
   @DeletedAt
-  @Column
-  public deleted_at: Date | null = null;
+  @Column(DataType.DATE)
+  declare public deleted_at: Date | null;
 }

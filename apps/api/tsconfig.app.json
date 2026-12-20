@@ -9,6 +9,7 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "target": "esnext",
+    "useDefineForClassFields": false,
     "moduleResolution": "nodenext"
   },
   "include": [

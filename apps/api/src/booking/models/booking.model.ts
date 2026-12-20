@@ -31,21 +31,21 @@ export class Booking extends Model<Booking> {
   declare public id: string;
 
   @Column
-  public name!: string;
+  declare public name: string;
 
   @Column
-  public email!: string;
+  declare public email: string;
 
   @Column
-  public phone!: string;
+  declare public phone: string;
 
   @Column({
     type: DataType.UUID,
   })
-  public country_id!: string;
+  declare public country_id: string;
 
   @Column
-  public surfing_experience!: number;
+  declare public surfing_experience: number;
 
   @Column({
     type: DataType.DATEONLY,
@@ -53,29 +53,29 @@ export class Booking extends Model<Booking> {
       return dayjs(this.getDataValue('date')).format(DATE_FORMAT);
     },
   })
-  date!: string;
+  declare public date: string;
 
   @Column({
     type: DataType.UUID,
   })
-  public surfboard_id!: string;
+  declare public surfboard_id: string;
 
   @Unique
   @Column({
     type: DataType.TEXT,
   })
-  public national_id_photo_file_key!: string;
+  declare public national_id_photo_file_key: string;
 
   @CreatedAt
   @Column
-  public created_at!: Date;
+  declare public created_at: Date;
 
   @UpdatedAt
   @Column
-  public updated_at!: Date;
+  declare public updated_at: Date;
 
   @AllowNull
   @DeletedAt
-  @Column
-  public deleted_at: Date | null = null;
+  @Column(DataType.DATE)
+  declare public deleted_at: Date | null;
 }

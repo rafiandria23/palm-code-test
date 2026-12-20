@@ -42,6 +42,7 @@ export class ExceptionFilter
       errData = _.get(
         _.omit(exception.getResponse() as object, ['statusCode', 'error']),
         'message',
+        exception.message,
       );
     } else {
       this.logger.error(exception.message, exception.stack, exception.name);

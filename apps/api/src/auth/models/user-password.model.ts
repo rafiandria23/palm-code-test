@@ -34,25 +34,25 @@ export class UserPassword extends Model<UserPassword> {
   @Column({
     type: DataType.UUID,
   })
-  public user_id!: string;
+  declare public user_id: string;
 
   @Column({
     type: DataType.TEXT,
   })
-  public hash!: string;
+  declare public hash: string;
 
   @CreatedAt
   @Column
-  public created_at!: Date;
+  declare public created_at: Date;
 
   @UpdatedAt
   @Column
-  public updated_at!: Date;
+  declare public updated_at: Date;
 
   @AllowNull
   @DeletedAt
-  @Column
-  public deleted_at: Date | null = null;
+  @Column(DataType.DATE)
+  declare public deleted_at: Date | null;
 
   @BeforeCreate
   @BeforeUpdate

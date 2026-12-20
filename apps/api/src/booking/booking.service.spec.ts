@@ -98,7 +98,7 @@ describe('BookingService', () => {
     }),
     date: dayjs(faker.date.future()).format(DATE_FORMAT),
     surfboard_id: surfboardMock.id,
-    national_id_photo_file_key: faker.string.alphanumeric(),
+    national_id_photo_file_key: faker.string.uuid(),
   };
 
   describe('create', () => {
@@ -210,6 +210,25 @@ describe('BookingService', () => {
   });
 
   describe('readAll', () => {
+    it('should omit bookings whose country does not exist', async () => {
+      bookingModelMock.findAndCountAll.mockResolvedValue({
+        count: 1,
+        rows: [{ toJSON: jest.fn().mockReturnValue(bookingMock) }],
+      });
+      settingServiceMock.readCountryById.mockResolvedValue(null);
+      settingServiceMock.readSurfboardById.mockResolvedValue(surfboardMock);
+
+      const { success, data } = await service.readAll({
+        page: PaginationPage.Min,
+        page_size: PaginationSize.Max,
+        sort: SortDirection.Asc,
+        sort_by: BookingSortProperty.Id,
+      });
+
+      expect(success).toBeTruthy();
+      expect(data).toEqual([]);
+    });
+
     it('should return bookings without filters', async () => {
       const expectedResult = [
         {
@@ -319,6 +338,19 @@ describe('BookingService', () => {
   });
 
   describe('readById', () => {
+    it('should return null when country does not exist', async () => {
+      bookingModelMock.findByPk.mockResolvedValue(bookingMock);
+      settingServiceMock.readCountryById.mockResolvedValue(null);
+      settingServiceMock.readSurfboardById.mockResolvedValue(surfboardMock);
+
+      const result = await service.readById(bookingMock.id);
+
+      expect(settingServiceMock.readCountryById).toHaveBeenCalledTimes(1);
+      expect(settingServiceMock.readSurfboardById).toHaveBeenCalledTimes(1);
+
+      expect(result).toBeNull();
+    });
+
     it('should return null when booking does not exist', async () => {
       bookingModelMock.findByPk.mockResolvedValue(null);
 
