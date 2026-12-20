@@ -36,6 +36,15 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
+test('serves every MUI style through the shared cache', async ({ request }) => {
+  const html = await (await request.get('/')).text();
+
+  // "css" is Emotion's default cache. It puts styles inside the body, which
+  // breaks hydration on some page loads.
+  expect(html).toContain('data-emotion="mui');
+  expect(html).not.toContain('data-emotion="css');
+});
+
 test('books a visit', async ({ page }) => {
   await fillVisitorDetails(page);
   await fillSurfingExperience(page);

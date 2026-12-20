@@ -34,16 +34,17 @@ export interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => {
   return (
     <html lang="en">
-      <Stack
-        component="body"
-        sx={{
-          position: 'relative',
-          justifyContent: 'center',
-        }}
-      >
-        <ReduxProvider>
-          <DatePickersProvider>
-            <AppRouterCacheProvider>
+      {/* Must wrap the body too: its inline style would break hydration. */}
+      <AppRouterCacheProvider>
+        <Stack
+          component="body"
+          sx={{
+            position: 'relative',
+            justifyContent: 'center',
+          }}
+        >
+          <ReduxProvider>
+            <DatePickersProvider>
               <ThemeProvider theme={theme}>
                 <CssBaseline />
 
@@ -123,10 +124,10 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => {
                   </Box>
                 </NotistackProvider>
               </ThemeProvider>
-            </AppRouterCacheProvider>
-          </DatePickersProvider>
-        </ReduxProvider>
-      </Stack>
+            </DatePickersProvider>
+          </ReduxProvider>
+        </Stack>
+      </AppRouterCacheProvider>
     </html>
   );
 };
