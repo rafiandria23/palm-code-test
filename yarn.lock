@@ -4466,7 +4466,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@nx/next@npm:^24.0.0":
+"@nx/next@npm:24.1.1":
   version: 24.1.1
   resolution: "@nx/next@npm:24.1.1"
   dependencies:
@@ -5157,7 +5157,7 @@ __metadata:
     "@nx/jest": "npm:24.1.1"
     "@nx/js": "npm:24.1.1"
     "@nx/nest": "npm:24.1.1"
-    "@nx/next": "npm:^24.0.0"
+    "@nx/next": "npm:24.1.1"
     "@nx/node": "npm:24.1.1"
     "@nx/playwright": "npm:24.1.1"
     "@nx/web": "npm:24.1.1"
