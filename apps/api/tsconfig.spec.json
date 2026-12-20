@@ -3,6 +3,7 @@
   "compilerOptions": {
     "outDir": "../../dist/out-tsc",
     "module": "commonjs",
+    "strict": false,
     "moduleResolution": "nodenext",
     "types": [
       "jest",
