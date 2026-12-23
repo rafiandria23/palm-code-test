@@ -2,7 +2,7 @@ name: palm-code
 
 services:
   postgres:
-    image: postgres:18
+    image: postgres:18@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
     environment:
       POSTGRES_USER: ${DB_USER:-palm_code}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-palm_code}
@@ -18,7 +18,7 @@ services:
       retries: 30
 
   s3:
-    image: adobe/s3mock:5.2.3
+    image: adobe/s3mock:5.2.3@sha256:ab01a6946750f451ca215a47e91030695b260e4003b8a5a6201d25029b8fca92
     user: root # the image's default user cannot write to a root-owned bind mount
     environment:
       COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: ${AWS_S3_BUCKET_NAME:-palm-code}
