@@ -5177,8 +5177,8 @@ __metadata:
     "@types/jest": "npm:^30.0.0"
     "@types/lodash": "npm:^4.17.21"
     "@types/node": "npm:26.6.12"
-    "@types/react": "npm:^19.0.0"
-    "@types/react-dom": "npm:^19.0.0"
+    "@types/react": "npm:19.3.4"
+    "@types/react-dom": "npm:19.3.0"
     aws-sdk-client-mock: "npm:^4.1.0"
     axios: "npm:^1.6.0"
     babel-jest: "npm:^30.0.2"
@@ -5965,7 +5965,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react-dom@npm:^19.0.0":
+"@types/react-dom@npm:19.3.0":
   version: 19.3.0
   resolution: "@types/react-dom@npm:19.3.0"
   peerDependencies:
@@ -5983,7 +5983,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^19.0.0":
+"@types/react@npm:19.3.4":
   version: 19.3.4
   resolution: "@types/react@npm:19.3.4"
   dependencies:
