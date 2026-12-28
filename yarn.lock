@@ -3908,7 +3908,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@next/eslint-plugin-next@npm:16.5.3, @next/eslint-plugin-next@npm:^16.0.1":
+"@next/eslint-plugin-next@npm:16.5.3":
   version: 16.5.3
   resolution: "@next/eslint-plugin-next@npm:16.5.3"
   dependencies:
@@ -5150,7 +5150,7 @@ __metadata:
     "@nestjs/sequelize": "npm:^12.0.0"
     "@nestjs/swagger": "npm:^12.0.0"
     "@nestjs/testing": "npm:12.7.3"
-    "@next/eslint-plugin-next": "npm:^16.0.1"
+    "@next/eslint-plugin-next": "npm:16.5.3"
     "@nx/devkit": "npm:24.1.1"
     "@nx/eslint": "npm:24.1.1"
     "@nx/eslint-plugin": "npm:24.1.1"
@@ -5187,7 +5187,7 @@ __metadata:
     class-validator: "npm:^0.15.0"
     dayjs: "npm:^1.11.19"
     eslint: "npm:^10.0.0"
-    eslint-config-next: "npm:^16.0.1"
+    eslint-config-next: "npm:16.5.3"
     eslint-config-prettier: "npm:^10.0.0"
     eslint-plugin-import: "npm:2.32.0"
     eslint-plugin-jsx-a11y: "npm:6.10.2"
@@ -9211,7 +9211,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-next@npm:^16.0.1":
+"eslint-config-next@npm:16.5.3":
   version: 16.5.3
   resolution: "eslint-config-next@npm:16.5.3"
   dependencies:
